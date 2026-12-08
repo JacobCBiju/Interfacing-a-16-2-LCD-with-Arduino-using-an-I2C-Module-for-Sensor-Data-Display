@@ -13,9 +13,6 @@ To interface a 16×2 LCD with Arduino UNO R4 WiFi using an I2C module and displa
 * Arduino IDE
 * Wokwi Online Simulator
 
-## Circuit Diagram
-![Circuit Diagram](https://github.com/user-attachments/assets/b46ab1c7-beaa-4044-a6a6-de27bae174ee)
-
 ## Circuit Connections
 
 | I2C LCD Pin | Arduino UNO R4 WiFi |
@@ -54,7 +51,7 @@ Display Data
    * Open the Arduino IDE or Wokwi code editor.
    * Include `<Wire.h>` and `<LiquidCrystal_I2C.h>` libraries.
    * Create the LCD object with I2C address `0x27`.
-   * Initialize the LCD and turn ON the backlight.
+   * Initialise the LCD and turn ON the backlight.
 
 4. **Run the Program**
    * Start the Wokwi simulation.
@@ -90,4 +87,4 @@ void loop()
 
 
 ## Result
-The 16×2 LCD was successfully interfaced with the Arduino UNO R4 WiFi using an I2C module, and text was correctly displayed on the screen.
+The 16×2 LCD interfaced successfully with the Arduino UNO R4 WiFi via an I2C module, and the text displayed correctly.
