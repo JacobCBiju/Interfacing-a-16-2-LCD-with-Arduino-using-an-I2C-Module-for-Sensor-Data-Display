@@ -59,26 +59,45 @@ Display Data
 
 ## Program
 
-```cpp
-#include <Wire.h>
+```
+##include <Wire.h>
 #include <LiquidCrystal_I2C.h>
 
 LiquidCrystal_I2C lcd(0x27, 16, 2);
+const int STEP_PIN = 2;
+unsigned long steps = 0;
+bool lastState = HIGH;
 
-void setup()
-{
-  lcd.init();
-  lcd.backlight();
-
-  lcd.setCursor(3, 0);
-  lcd.print("GAME OVER");
-
-  lcd.setCursor(2, 1);
-  lcd.print("Score: 25");
+void print2(int v) {
+  if (v < 10) lcd.print("0");
+  lcd.print(v);
 }
 
-void loop()
-{
+void setup() {
+  pinMode(STEP_PIN, INPUT_PULLUP);
+  lcd.init();
+  lcd.backlight();
+}
+
+void loop() {
+  bool curState = digitalRead(STEP_PIN);
+  if (lastState == HIGH && curState == LOW) {
+    steps++;
+    delay(50);
+  }
+  lastState = curState;
+
+  unsigned long s = millis() / 1000;
+  lcd.setCursor(0, 0);
+  lcd.print("Time: ");
+  print2((s / 3600) % 100); lcd.print(":");
+  print2((s % 3600) / 60); lcd.print(":");
+  print2(s % 60);
+
+  lcd.setCursor(0, 1);
+  lcd.print("Steps: ");
+  lcd.print(steps);
+  lcd.print("   ");
 }
 ```
 ## Output
